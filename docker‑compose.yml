@@ -1,0 +1,18 @@
+version: "3.9"
+services:
+  skeedoai:
+    build: .
+    container_name: skeedoai
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_ID=${MODEL_ID:-google/gemma-2b-it}
+      - DEVICE=${DEVICE:--1}          # -1 = CPU, 0 = first GPU
+      - SKEEDOAI_API_KEY=${SKEEDOAI_API_KEY:-changeme}
+      - SERPAPI_KEY=${SERPAPI_KEY:-}
+    volumes:
+      # mount a folder with your data files that the `read_file` tool can access
+      - ./data:/data
+    # Uncomment the following line if you are on a GPU host and installed the NVIDIA runtime
+    # runtime: nvidia
